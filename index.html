@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Team Communication Toolkit - Final Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gantt-container { overflow-x: auto; white-space: nowrap; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script type="text/javascript">
+        google.charts.load('current', {'packages':['gantt']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Task ID');
+            data.addColumn('string', 'Task Name');
+            data.addColumn('string', 'Resource');
+            data.addColumn('date', 'Start Date');
+            data.addColumn('date', 'End Date');
+            data.addColumn('number', 'Duration');
+            data.addColumn('number', 'Percent Complete');
+            data.addColumn('string', 'Dependencies');
+
+            data.addRows([
+                ['1', 'Foundation & Theoretical Framework', 'Research', new Date(2025, 9, 5), new Date(2025, 9, 10), null, 100, null],
+                ['2', 'Data Quality & Governance Plan', 'Data Lead', new Date(2025, 9, 9), new Date(2025, 9, 12), null, 100, null],
+                ['3', 'Survey v0.1 & Protocols', 'Team', new Date(2025, 9, 10), new Date(2025, 9, 15), null, 100, '1,2'],
+                ['4', 'Stakeholder Confirmations', 'PM', new Date(2025, 9, 16), new Date(2025, 9, 20), null, 100, '3'],
+                ['5', 'Pilot Recruitment (15 Users)', 'Team', new Date(2025, 9, 18), new Date(2025, 9, 28), null, 100, '4'],
+                ['6', 'Cognitive Interviews & Testing', 'Qual Lead', new Date(2025, 9, 22), new Date(2025, 9, 31), null, 100, '5'],
+                ['7', 'Literature Review Synthesis', 'Team', new Date(2025, 10, 1), new Date(2025, 10, 15), null, 100, '6'],
+                ['8', 'Methodology Design', 'Research', new Date(2025, 10, 10), new Date(2025, 10, 20), null, 100, '7'],
+                ['9', 'Final Report Compilation', 'PM', new Date(2025, 10, 20), new Date(2025, 10, 30), null, 100, '8']
+            ]);
+
+            var options = {
+                height: 400,
+                gantt: {
+                    trackHeight: 30,
+                    barHeight: 20,
+                    palette: [
+                        { "color": "#2563eb", "dark": "#1e40af", "light": "#60a5fa" }
+                    ]
+                }
+            };
+
+            var chart = new google.visualization.Gantt(document.getElementById('chart_div'));
+            chart.draw(data, options);
+        }
+        
+        // Redraw on resize
+        window.addEventListener('resize', drawChart);
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-wide">CommsToolkit<span class="text-blue-400">.Project</span></a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#summary" class="hover:text-blue-300 transition">Executive Report</a>
+                <a href="#gantt" class="hover:text-blue-300 transition">Gantt Chart</a>
+                <a href="#artifacts" class="hover:text-blue-300 transition">Artifacts</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Hybrid Team Communication Toolkit</h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Engineering Management Field Experience - EX30 | Final Project Submission</p>
+            <div class="flex justify-center gap-4">
+                <a href="#summary" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition shadow-md">Read Final Report</a>
+                <a href="#gantt" class="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 px-6 py-3 rounded-lg font-medium transition">View Timeline</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Executive Report Section -->
+    <section id="summary" class="py-16 container mx-auto px-6">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 md:p-12 max-w-4xl mx-auto">
+            <div class="border-b pb-6 mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Final Executive Report</h2>
+                <p class="text-gray-500 mt-2">November 30, 2025 | Prepared by Abdul Aziz Haroon Lnu</p>
+            </div>
+
+            <!-- Report Content -->
+            <div class="prose max-w-none text-gray-700 space-y-8">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3 border-l-4 border-blue-500 pl-3">Summary</h3>
+                    <p>
+                        The objective of this project was to enhance message clarity and on-schedule delivery in hybrid teams by developing and validating a team communications toolkit. While the original proposal focused on immediate deployment, the project evolved into a rigorous study to first validate the instruments (surveys and meeting protocols) before full-scale adoption. I successfully completed the proposal foundation, pilot testing, and literature synthesis phases. The scope included setting up governance controls, conducting cognitive interviews with pilot users, and refining the methodology for the toolkit's broader rollout.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3 border-l-4 border-blue-500 pl-3">Three Milestones (Updated)</h3>
+                    <ul class="list-none space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-900">1. Proposal Foundation & Instrumentation</strong>
+                                <span class="text-sm text-gray-500">Completed Oct 15, 2025.</span>
+                                <p class="text-sm mt-1">I finalized the theoretical framework, developed Table 1 (constructs), and created the Data Quality & Governance Plan. The initial survey v0.1 was also drafted during this phase.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-900">2. Pilot Testing & Instrument Refinement</strong>
+                                <span class="text-sm text-gray-500">Completed Oct 31, 2025.</span>
+                                <p class="text-sm mt-1">This milestone involved recruiting 15 pilot respondents and conducting cognitive interviews. Although we faced scheduling delays, I successfully revised the scales and interview prompts based on pilot feedback.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-900">3. Literature Review & Final Assessment</strong>
+                                <span class="text-sm text-gray-500">Completed Nov 30, 2025.</span>
+                                <p class="text-sm mt-1">I synthesized key literature sources to support the toolkit's methodology and finalized the project report. This phase confirmed the viability of the toolkit for reducing rework cycles.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3 border-l-4 border-blue-500 pl-3">Timeline Performance</h3>
+                        <p class="mb-2"><strong>October 2025:</strong> Setup and Pilot Configuration. <span class="text-amber-600 font-semibold">(Completed with slight delay)</span></p>
+                        <p class="mb-2"><strong>November 2025:</strong> Training and Literature Synthesis. <span class="text-green-600 font-semibold">(Completed on schedule)</span></p>
+                        <p><strong>December 2025:</strong> Final Review. <span class="text-green-600 font-semibold">(Ready for decision)</span></p>
+                        <p class="mt-4 text-sm bg-gray-50 p-3 rounded">
+                            <em>Note: Milestone 2 slipped by approximately 4 days due to stakeholder confirmation delays, but the time was recovered during Milestone 3.</em>
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3 border-l-4 border-blue-500 pl-3">Costs (Budget vs Actual)</h3>
+                        <div class="overflow-hidden border rounded-lg">
+                            <table class="min-w-full text-sm text-left">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-4 py-2">Item</th>
+                                        <th class="px-4 py-2">Est.</th>
+                                        <th class="px-4 py-2">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-t">
+                                        <td class="px-4 py-2">Licenses/Add-ons</td>
+                                        <td class="px-4 py-2">$4,500</td>
+                                        <td class="px-4 py-2 text-green-600">Under Budget</td>
+                                    </tr>
+                                    <tr class="border-t">
+                                        <td class="px-4 py-2">Training/Workshops</td>
+                                        <td class="px-4 py-2">$2,000</td>
+                                        <td class="px-4 py-2 text-gray-600">On Target</td>
+                                    </tr>
+                                    <tr class="border-t">
+                                        <td class="px-4 py-2">Change Mgmt</td>
+                                        <td class="px-4 py-2">$1,500</td>
+                                        <td class="px-4 py-2 text-amber-600">Increased Effort</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3 border-l-4 border-blue-500 pl-3">Impact & Lessons Learned</h3>
+                    <p class="mb-4">
+                        I observed a notable improvement in data quality and governance understanding among the pilot group. The cognitive interviews revealed that clear meeting norms (a key part of the toolkit) significantly reduce ambiguity.
+                    </p>
+                    <p>
+                        <strong>Where we missed the deadline:</strong> During Milestone 2, recruitment of pilot participants took longer than anticipated due to scheduling conflicts. I learned that "early stakeholder alignment" is critical—simply sending invites is not enough; confirmed availability is required before the clock starts.
+                    </p>
+                    <p>
+                        <strong>Success:</strong> Despite the delays, the project was successful. I implemented a "checklist" system for reviews which reduced our internal feedback loop time by 20%, allowing us to catch up by the final deadline.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gantt Chart Section -->
+    <section id="gantt" class="bg-gray-50 py-16 border-t">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Project Timeline Visualization</h2>
+                <p class="text-gray-600">Final Status: 100% Complete</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-xl shadow-lg overflow-hidden">
+                <div id="chart_div" class="w-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artifacts Section -->
+    <section id="artifacts" class="py-16 container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-10">Project Deliverables</h2>
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div class="bg-white p-6 rounded-lg shadow border hover:shadow-md transition">
+                <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-file-word"></i></div>
+                <h3 class="font-bold text-lg mb-2">Project Proposal</h3>
+                <p class="text-gray-500 text-sm">The initial business case and scope definition for the toolkit.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow border hover:shadow-md transition">
+                <div class="text-green-600 text-3xl mb-4"><i class="fas fa-table"></i></div>
+                <h3 class="font-bold text-lg mb-2">Final Gantt Chart</h3>
+                <p class="text-gray-500 text-sm">Comprehensive timeline tracking all milestones and critical paths.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow border hover:shadow-md transition">
+                <div class="text-purple-600 text-3xl mb-4"><i class="fas fa-chart-line"></i></div>
+                <h3 class="font-bold text-lg mb-2">Impact Analysis</h3>
+                <p class="text-gray-500 text-sm">Results from the pilot study and recommendations for scale-up.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center">
+        <p>&copy; 2025 Abdul Aziz Haroon Lnu. All Rights Reserved.</p>
+        <p class="text-sm mt-2">Cumberland University | Engineering Management Field Experience</p>
+    </footer>
+
+</body>
+</html>
